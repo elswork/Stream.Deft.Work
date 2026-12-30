@@ -105,6 +105,22 @@ def handle_action(action_id: str, label: str, dry_run: bool) -> None:
         "media-next": lambda: pyautogui.press("nexttrack"),
         "vol-down": lambda: pyautogui.press("volumedown"),
         "vol-up": lambda: pyautogui.press("volumeup"),
+        # Modo IA (teclado numérico + flechas + borrar)
+        "key-0": lambda: pyautogui.press("0"),
+        "key-1": lambda: pyautogui.press("1"),
+        "key-2": lambda: pyautogui.press("2"),
+        "key-3": lambda: pyautogui.press("3"),
+        "key-4": lambda: pyautogui.press("4"),
+        "key-5": lambda: pyautogui.press("5"),
+        "key-6": lambda: pyautogui.press("6"),
+        "key-7": lambda: pyautogui.press("7"),
+        "key-8": lambda: pyautogui.press("8"),
+        "key-9": lambda: pyautogui.press("9"),
+        "key-backspace": lambda: pyautogui.press("backspace"),
+        "arrow-up": lambda: pyautogui.press("up"),
+        "arrow-down": lambda: pyautogui.press("down"),
+        "arrow-left": lambda: pyautogui.press("left"),
+        "arrow-right": lambda: pyautogui.press("right"),
         # Dev (safe shortcuts)
         "dev-terminal": lambda: subprocess.Popen(["cmd.exe"]) if sys.platform == "win32" else None,
     }

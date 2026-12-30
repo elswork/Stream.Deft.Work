@@ -440,6 +440,117 @@ button,
   gap: 8px;
 }
 
+/* --- Modo IA (teclado numérico + cruceta + Intro) --- */
+.controls-grid.is-no-joystick {
+  grid-template-columns: 1fr;
+}
+
+.ia-panel {
+  padding: 16px;
+}
+
+.ia-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.ia-block {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ia-block-title {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.numpad-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.dpad-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.ia-key {
+  min-height: 54px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text);
+  font-size: 1.2rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.08s ease, background 0.12s ease, border-color 0.12s ease;
+  touch-action: manipulation;
+  user-select: none;
+}
+
+.ia-key:hover {
+  border-color: var(--accent);
+}
+
+.ia-key:active {
+  transform: scale(0.95);
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+.ia-key-wide {
+  grid-column: span 2;
+}
+
+.ia-key-muted {
+  color: var(--warn);
+}
+
+.ia-key-esc {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.ia-arrow {
+  font-size: 1.25rem;
+}
+
+.ia-enter-btn {
+  width: 100%;
+  margin-top: 2px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+  color: #06131f;
+  border-color: transparent;
+  font-size: 1rem;
+  letter-spacing: 0.02em;
+}
+
+.ia-enter-btn:active {
+  background: var(--accent-strong);
+  color: #06131f;
+}
+
+@media (max-width: 620px) {
+  .ia-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ia-key {
+    min-height: 58px;
+  }
+}
+
 .footer {
   display: flex;
   flex-wrap: wrap;

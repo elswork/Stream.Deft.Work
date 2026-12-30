@@ -1,4 +1,13 @@
 const PRESETS = {
+  ia: {
+    name: 'IA',
+    buttons: [
+      { id: 'esc', icon: '⎋', label: 'Esc' },
+      { id: 'enter', icon: '↵', label: 'Intro' },
+      { id: 'key-backspace', icon: '⌫', label: 'Borrar' },
+      { id: 'undo', icon: '↩️', label: 'Deshacer' },
+    ],
+  },
   general: {
     name: 'General',
     buttons: [
@@ -108,6 +117,9 @@ document.addEventListener('DOMContentLoaded', () => {
   const customBtnIcon = document.getElementById('custom-btn-icon');
   const typerForm = document.getElementById('typer-form');
   const textInput = document.getElementById('text-to-type');
+  const joystickCard = document.getElementById('joystick-card');
+  const controlsContainer = document.getElementById('controls-container');
+  const iaPanel = document.getElementById('ia-panel');
   const joystickZone = document.getElementById('joystick-zone');
   const joystickReadout = document.getElementById('joystick-readout');
   const touchpadZone = document.getElementById('touchpad-zone');
@@ -196,8 +208,18 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // --- Deck Presets & Custom Buttons ---
-  let activePreset = 'general';
+  const urlMode = new URLSearchParams(window.location.search).get('mode');
+  let activePreset = urlMode === 'ia' ? 'ia' : 'general';
   let customButtons = loadCustomButtons();
+
+  function syncModeLayout() {
+    const isIa = activePreset === 'ia';
+    if (iaPanel) iaPanel.hidden = !isIa;
+    if (joystickCard) joystickCard.hidden = isIa;
+    if (controlsContainer) {
+      controlsContainer.classList.toggle('is-no-joystick', isIa);
+    }
+  }
 
   function renderTabs() {
     presetTabs.innerHTML = '';
@@ -211,6 +233,7 @@ document.addEventListener('DOMContentLoaded', () => {
       btn.textContent = key === 'custom' ? `Míos (${customButtons.length})` : PRESETS[key].name;
       btn.addEventListener('click', () => {
         activePreset = key;
+        syncModeLayout();
         renderTabs();
         renderDeck();
       });
@@ -302,8 +325,25 @@ document.addEventListener('DOMContentLoaded', () => {
     showToast(`Botón añadido: ${label}`);
   });
 
+  syncModeLayout();
   renderTabs();
   renderDeck();
+
+  // --- IA Panel (numpad + D-pad + Enter) ---
+  if (iaPanel) {
+    iaPanel.querySelectorAll('[data-action]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const actionId = btn.dataset.action;
+        const label = btn.dataset.label || actionId;
+        socket.emit('stream-action', {
+          id: actionId,
+          label,
+          preset: 'ia',
+        });
+        buzz(10);
+      });
+    });
+  }
 
   // --- Virtual Joystick ---
   let lastJoyEmit = 0;

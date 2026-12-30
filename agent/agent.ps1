@@ -126,11 +126,22 @@ public static class StreamNativeInput {
 # Virtual-Key codes
 $VK = @{
     ENTER       = [byte]0x0D
+    BACKSPACE   = [byte]0x08
     ESC         = [byte]0x1B
     LEFT        = [byte]0x25
     UP          = [byte]0x26
     RIGHT       = [byte]0x27
     DOWN        = [byte]0x28
+    NUM0        = [byte]0x30
+    NUM1        = [byte]0x31
+    NUM2        = [byte]0x32
+    NUM3        = [byte]0x33
+    NUM4        = [byte]0x34
+    NUM5        = [byte]0x35
+    NUM6        = [byte]0x36
+    NUM7        = [byte]0x37
+    NUM8        = [byte]0x38
+    NUM9        = [byte]0x39
     F5          = [byte]0x74
     CTRL        = [byte]0x11
     SHIFT       = [byte]0x10
@@ -186,6 +197,22 @@ function Handle-Action([string]$id, [string]$label) {
         "media-next"                      { [StreamNativeInput]::KeyTap($VK.MEDIA_NEXT) }
         "vol-down"                        { [StreamNativeInput]::KeyTap($VK.VOL_DOWN) }
         "vol-up"                          { [StreamNativeInput]::KeyTap($VK.VOL_UP) }
+        # Modo IA (teclado numerico + flechas + borrar)
+        "key-0"                           { [StreamNativeInput]::KeyTap($VK.NUM0) }
+        "key-1"                           { [StreamNativeInput]::KeyTap($VK.NUM1) }
+        "key-2"                           { [StreamNativeInput]::KeyTap($VK.NUM2) }
+        "key-3"                           { [StreamNativeInput]::KeyTap($VK.NUM3) }
+        "key-4"                           { [StreamNativeInput]::KeyTap($VK.NUM4) }
+        "key-5"                           { [StreamNativeInput]::KeyTap($VK.NUM5) }
+        "key-6"                           { [StreamNativeInput]::KeyTap($VK.NUM6) }
+        "key-7"                           { [StreamNativeInput]::KeyTap($VK.NUM7) }
+        "key-8"                           { [StreamNativeInput]::KeyTap($VK.NUM8) }
+        "key-9"                           { [StreamNativeInput]::KeyTap($VK.NUM9) }
+        "key-backspace"                   { [StreamNativeInput]::KeyTap($VK.BACKSPACE) }
+        "arrow-up"                        { [StreamNativeInput]::KeyTap($VK.UP) }
+        "arrow-down"                      { [StreamNativeInput]::KeyTap($VK.DOWN) }
+        "arrow-left"                      { [StreamNativeInput]::KeyTap($VK.LEFT) }
+        "arrow-right"                     { [StreamNativeInput]::KeyTap($VK.RIGHT) }
         # Dev
         "dev-terminal"                    { Start-Process wt.exe -ErrorAction SilentlyContinue; if (-not $?) { Start-Process cmd.exe } }
         default                           { Write-Host "[INFO] Accion sin mapeo local: $id" }

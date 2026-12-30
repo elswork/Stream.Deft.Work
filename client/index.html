@@ -64,8 +64,45 @@
         <div id="deck-container" class="deck-grid"></div>
       </section>
 
+      <section id="ia-panel" class="card ia-panel" aria-label="Modo IA: teclado numérico, flechas e Intro" hidden>
+        <div class="ia-grid">
+          <div class="ia-block">
+            <span class="ia-block-title">Teclado numérico</span>
+            <div class="numpad-grid">
+              <button class="ia-key" type="button" data-action="key-7" data-label="7">7</button>
+              <button class="ia-key" type="button" data-action="key-8" data-label="8">8</button>
+              <button class="ia-key" type="button" data-action="key-9" data-label="9">9</button>
+              <button class="ia-key" type="button" data-action="key-4" data-label="4">4</button>
+              <button class="ia-key" type="button" data-action="key-5" data-label="5">5</button>
+              <button class="ia-key" type="button" data-action="key-6" data-label="6">6</button>
+              <button class="ia-key" type="button" data-action="key-1" data-label="1">1</button>
+              <button class="ia-key" type="button" data-action="key-2" data-label="2">2</button>
+              <button class="ia-key" type="button" data-action="key-3" data-label="3">3</button>
+              <button class="ia-key ia-key-wide" type="button" data-action="key-0" data-label="0">0</button>
+              <button class="ia-key ia-key-muted" type="button" data-action="key-backspace" data-label="Borrar" aria-label="Borrar">⌫</button>
+            </div>
+          </div>
+
+          <div class="ia-block">
+            <span class="ia-block-title">Navegación</span>
+            <div class="dpad-grid">
+              <span></span>
+              <button class="ia-key ia-arrow" type="button" data-action="arrow-up" data-label="Arriba" aria-label="Arriba">▲</button>
+              <span></span>
+              <button class="ia-key ia-arrow" type="button" data-action="arrow-left" data-label="Izquierda" aria-label="Izquierda">◄</button>
+              <button class="ia-key ia-key-esc" type="button" data-action="esc" data-label="Esc" aria-label="Escape">Esc</button>
+              <button class="ia-key ia-arrow" type="button" data-action="arrow-right" data-label="Derecha" aria-label="Derecha">►</button>
+              <span></span>
+              <button class="ia-key ia-arrow" type="button" data-action="arrow-down" data-label="Abajo" aria-label="Abajo">▼</button>
+              <span></span>
+            </div>
+            <button class="ia-key ia-enter-btn" type="button" data-action="enter" data-label="Intro">Intro ↵</button>
+          </div>
+        </div>
+      </section>
+
       <section id="controls-container" class="controls-grid" aria-label="Joystick y touchpad">
-        <div class="card pad-card">
+        <div id="joystick-card" class="card pad-card">
           <div class="pad-head">
             <span>Joystick virtual</span>
             <span id="joystick-readout" class="mono muted">0° · 0%</span>
