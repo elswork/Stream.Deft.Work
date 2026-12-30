@@ -1,15 +1,17 @@
 {
   "name": "stream-deft-work-server",
-  "version": "1.0.0",
-  "description": "Multiplayer game server",
+  "version": "2.0.0",
+  "description": "Stream.Deft.Work — Web Stream Deck, remote touchpad, joystick & live monitor relay",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"
   },
   "dependencies": {
-    "express": "^4.18.2",
-    "socket.io": "^4.5.4",
-    "qrcode": "^1.5.3",
+    "express": "^4.21.2",
+    "qrcode": "^1.5.4",
+    "socket.io": "^4.8.1"
+  },
+  "optionalDependencies": {
     "robotjs": "^0.6.0"
   }
 }

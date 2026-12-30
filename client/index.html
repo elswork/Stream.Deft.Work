@@ -1,25 +1,117 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-    <title>Stream Deft</title>
-    <link rel="stylesheet" href="style.css">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/nipplejs/0.10.1/nipplejs.min.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="description" content="Stream.Deft.Work — Stream Deck web, touchpad remoto, joystick virtual y monitor en tiempo real." />
+  <meta name="theme-color" content="#0b1220" />
+  <title>Stream.Deft.Work — Controlador Remoto</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/nipplejs/0.10.1/nipplejs.min.js" defer></script>
 </head>
 <body>
-    <div id="typer-container">
-        <input type="text" id="text-to-type" placeholder="Escribe aquí para enviar al PC...">
-        <div id="type-button" class="deck-button">Enviar Texto</div>
-    </div>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">◈</span>
+        <div>
+          <h1>Stream<span class="accent">.Deft</span></h1>
+          <p class="subtitle">Mando web en tiempo real</p>
+        </div>
+      </div>
 
-    <div id="joystick-zone"></div>
-    <div id="touchpad-zone"></div>
-    <div id="deck-container"></div>
+      <div class="topbar-actions">
+        <button id="room-btn" class="pill pill-room" type="button" title="Cambiar sala">
+          <span class="pill-label">Sala</span>
+          <strong id="room-code">MAIN</strong>
+        </button>
+        <div id="conn-badge" class="pill pill-status is-connecting" role="status" aria-live="polite">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="conn-text">Conectando…</span>
+        </div>
+        <a id="monitor-link" class="btn-ghost" href="/monitor" target="_blank" rel="noopener">
+          Monitor ↗
+        </a>
+      </div>
+    </header>
 
-    <!-- Socket.IO Client Library -->
-    <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+    <main class="main-grid">
+      <section class="card typer-card" aria-label="Envío de texto remoto">
+        <form id="typer-form" class="typer-form" autocomplete="off">
+          <label class="sr-only" for="text-to-type">Texto para enviar</label>
+          <input
+            id="text-to-type"
+            type="text"
+            placeholder="Escribe texto o comando para enviar al monitor…"
+            maxlength="500"
+          />
+          <button id="type-button" class="btn-primary" type="submit">Enviar</button>
+        </form>
+      </section>
 
-    <script src="main.js"></script>
+      <section class="card deck-card" aria-label="Botonera Stream Deck">
+        <div class="card-head">
+          <div id="preset-tabs" class="preset-tabs" role="tablist" aria-label="Perfiles de botones"></div>
+          <button id="add-btn-toggle" class="btn-ghost btn-sm" type="button">+ Botón</button>
+        </div>
+
+        <form id="custom-btn-form" class="custom-btn-form" hidden>
+          <input id="custom-btn-label" type="text" placeholder="Nombre (ej. Silenciar)" maxlength="24" required />
+          <input id="custom-btn-icon" type="text" placeholder="Icono (ej. 🔇)" maxlength="4" />
+          <button class="btn-primary btn-sm" type="submit">Añadir</button>
+        </form>
+
+        <div id="deck-container" class="deck-grid"></div>
+      </section>
+
+      <section id="controls-container" class="controls-grid" aria-label="Joystick y touchpad">
+        <div class="card pad-card">
+          <div class="pad-head">
+            <span>Joystick virtual</span>
+            <span id="joystick-readout" class="mono muted">0° · 0%</span>
+          </div>
+          <div id="joystick-zone" class="joystick-zone"></div>
+        </div>
+
+        <div class="card pad-card">
+          <div class="pad-head">
+            <span>Touchpad</span>
+            <span id="touchpad-readout" class="mono muted">Toca o arrastra</span>
+          </div>
+          <div id="touchpad-zone" class="touchpad-zone" role="application" aria-label="Superficie táctil de ratón">
+            <span class="pad-hint">Arrastra para mover · Tap para clic</span>
+          </div>
+          <div class="mouse-buttons">
+            <button id="btn-left-click" class="btn-ghost btn-sm" type="button">Clic izq</button>
+            <button id="btn-right-click" class="btn-ghost btn-sm" type="button">Clic der</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span id="presence-text" class="muted">Monitores conectados: 0</span>
+      <span class="muted">Solución web en tiempo real · <a href="/monitor">Abrir Monitor</a></span>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <dialog id="room-dialog" class="dialog">
+    <form method="dialog" id="room-form" class="dialog-body">
+      <h2>Cambiar de sala</h2>
+      <p class="muted">Usa el mismo código en el controlador y en el Monitor para emparejarlos al instante.</p>
+      <label class="sr-only" for="room-input">Código de sala</label>
+      <input id="room-input" type="text" maxlength="12" pattern="[A-Za-z0-9]{4,12}" placeholder="Ej. ABCD12" required />
+      <div class="dialog-actions">
+        <button id="room-random" class="btn-ghost" type="button">Aleatoria</button>
+        <button class="btn-ghost" value="cancel" type="submit" formnovalidate>Cancelar</button>
+        <button class="btn-primary" id="room-save" value="ok" type="submit">Conectar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="main.js"></script>
 </body>
 </html>

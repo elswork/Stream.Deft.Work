@@ -1,24 +1,115 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Stream Deft Monitor</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b1220" />
+  <title>Stream.Deft.Work — Monitor en Vivo</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-    <h1>Stream Deft Monitor</h1>
-    <div id="main-container">
-        <div id="qr-container">
-            <h2>Scan to Connect</h2>
-            <img id="qr-code" alt="Scan to connect your mobile device" />
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">◈</span>
+        <div>
+          <h1>Stream<span class="accent">.Deft</span> <span class="muted">Monitor</span></h1>
+          <p class="subtitle">Empareja tu móvil y supervisa eventos en tiempo real</p>
         </div>
-        <div id="events-container">
-            <h2>Live Events</h2>
-            <ul id="events-list"></ul>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="pill">
+          <span class="muted">Sala</span>
+          <strong id="room-code" class="mono">MAIN</strong>
         </div>
-    </div>
-    <script src="/socket.io/socket.io.js"></script>
-    <script src="monitor.js"></script>
+        <div id="conn-badge" class="pill is-connecting">
+          <span class="dot" aria-hidden="true"></span>
+          <span id="conn-text">Conectando…</span>
+        </div>
+        <button id="new-room-btn" class="btn-ghost" type="button">Nueva sala</button>
+      </div>
+    </header>
+
+    <section class="stats-grid" aria-label="Resumen de la sala">
+      <div class="stat-card">
+        <span class="stat-label">Mandos conectados</span>
+        <strong id="stat-controllers" class="stat-value">0</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Monitores</span>
+        <strong id="stat-monitors" class="stat-value">0</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Eventos</span>
+        <strong id="stat-events" class="stat-value">0</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Modo</span>
+        <strong id="stat-mode" class="stat-value stat-mode">Web Relay</strong>
+      </div>
+    </section>
+
+    <main class="main-grid">
+      <aside class="side-col">
+        <section class="card qr-card">
+          <h2>Escanea para conectar</h2>
+          <div class="qr-frame">
+            <img id="qr-code" alt="Código QR para abrir el mando remoto" />
+          </div>
+          <p id="target-url" class="target-url mono muted"></p>
+          <div class="qr-actions">
+            <button id="copy-link-btn" class="btn-primary" type="button">Copiar enlace</button>
+            <a id="open-ctrl-link" class="btn-ghost" href="/" target="_blank" rel="noopener">Abrir mando ↗</a>
+          </div>
+        </section>
+
+        <section class="card visual-card">
+          <div class="vis-box">
+            <div class="vis-head">
+              <span>Joystick</span>
+              <span id="joy-readout" class="mono muted">0° · 0%</span>
+            </div>
+            <div class="radar">
+              <div class="radar-cross-h"></div>
+              <div class="radar-cross-v"></div>
+              <div id="joy-dot" class="radar-dot"></div>
+            </div>
+          </div>
+          <div class="vis-box">
+            <div class="vis-head">
+              <span>Puntero</span>
+              <span id="cursor-readout" class="mono muted">Centro</span>
+            </div>
+            <div class="cursor-stage">
+              <div id="cursor-dot" class="cursor-dot"></div>
+            </div>
+          </div>
+        </section>
+      </aside>
+
+      <section class="card events-card">
+        <div class="events-head">
+          <h2>Eventos en vivo</h2>
+          <div class="events-tools">
+            <select id="event-filter" aria-label="Filtrar eventos">
+              <option value="all">Todos</option>
+              <option value="action">Acciones</option>
+              <option value="typer">Texto</option>
+              <option value="joystick">Joystick</option>
+              <option value="touchpad">Touchpad</option>
+            </select>
+            <button id="clear-btn" class="btn-ghost" type="button">Limpiar</button>
+          </div>
+        </div>
+        <ul id="events-list" class="events-list">
+          <li class="empty-row muted">Esperando eventos del mando…</li>
+        </ul>
+      </section>
+    </main>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="monitor.js"></script>
 </body>
 </html>

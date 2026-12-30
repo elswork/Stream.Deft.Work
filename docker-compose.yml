@@ -1,10 +1,14 @@
-version: '3.1'
 services:
-  server:
-    build: ./server
+  stream-web:
+    build:
+      context: .
+      dockerfile: server/Dockerfile
+    container_name: stream-web
+    restart: unless-stopped
     ports:
-      - "8383:8383"
-    volumes:
-      - ./server:/usr/src/app
-      - ./client:/usr/src/app/client
-      - /usr/src/app/node_modules
+      - "5080:8383"
+    environment:
+      - TZ=Europe/Madrid
+      - PORT=8383
+      - PUBLIC_URL=${PUBLIC_URL:-https://stream.deft.work}
+      - ENABLE_LOCAL_CONTROL=${ENABLE_LOCAL_CONTROL:-false}
